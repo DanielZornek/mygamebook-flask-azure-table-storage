@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyGamesBook</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.0/css/bulma.min.css">
+    <style>
+        body { background-color: #f4f6f9; }
+        .card { height: 100%; border-radius: 8px; }
+        .hero { background: #3273dc; margin-bottom: 2rem; }
+    </style>
+</head>
+<body>
+
+    <section class="hero is-small is-link">
+        <div class="hero-body">
+            <div class="container">
+                <h1 class="title">🎮 Mural de Reviews de Jogos</h1>
+                <p class="subtitle">MyGamesBook</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="container">
+        <div class="columns">
+            <div class="column is-4">
+                <div class="box">
+                    <h2 class="title is-4">Cadastrar Review</h2>
+                    <form action="/cadastrar" method="POST">
+                        
+                        <div class="field">
+                            <label class="label">Seu Nome</label>
+                            <input class="input" type="text" name="autor" placeholder="Quem está avaliando?" required>
+                        </div>
+
+                        <div class="field">
+                            <label class="label">Nome do Jogo</label>
+                            <input class="input" type="text" name="nome_jogo" placeholder="Ex: Elden Ring" required>
+                        </div>
+
+                        <div class="field">
+                            <label class="label">Categoria</label>
+                            <div class="select is-fullwidth">
+                                <select name="categoria">
+                                    <option value="Ação">Ação</option>
+                                    <option value="Aventura">Aventura</option>
+                                    <option value="RPG">RPG</option>
+                                    <option value="FPS">FPS</option>
+                                    <option value="Shooter">Shooter</option>
+                                    <option value="Plataforma">Plataforma</option>
+                                    <option value="Indie">Indie</option>
+                                    <option value="Outro">Outro</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="field">
+                            <label class="label">Sua Opinião</label>
+                            <textarea class="textarea" name="opiniao" placeholder="O que achou do jogo?" rows="3" required></textarea>
+                        </div>
+
+                        <button class="button is-link is-fullwidth">Enviar para Nuvem</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="column is-8">
+                <h2 class="title is-4">Reviews Recentes</h2>
+                <div class="columns is-multiline">
+                    {% if not jogos %}
+                        <div class="column is-12">
+                            <p class="has-text-grey">Nenhum review cadastrado ainda. Seja o primeiro!</p>
+                        </div>
+                    {% endif %}
+                    
+                    {% for jogo in jogos %}
+                    <div class="column is-6">
+                        <div class="card">
+                            <header class="card-header">
+                                <p class="card-header-title">{{ jogo.NomeJogo }}</p>
+                                <span class="tag is-info is-light m-2">{{ jogo.PartitionKey }}</span>
+                            </header>
+                            <div class="card-content">
+                                <div class="content">
+                                    <p>"{{ jogo.Opiniao }}"</p>
+                                    <br>
+                                    <p class="is-size-7 has-text-grey">Avaliado por: <strong>{{ jogo.Autor }}</strong></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

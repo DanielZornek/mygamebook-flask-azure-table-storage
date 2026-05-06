@@ -1,0 +1,53 @@
+Este é um projeto acadêmico para fins de estudos e testes na plataforma Azure.
+
+Passos
+
+- Logar no Portal Azure
+- Pesquisar Contas de Armazenamento (Storage Accounts)
+- Criar uma e configurar definindo
+    - grupo de recursos
+    - nome de conta único
+    - escolher região
+    - escolher LRS, redundancia mais baixa para economizar
+- Clical em revisar + criar e criar
+- Quando for criado o recurso, entrar nele, procurar na barra lateral esquerda "Armazenamento de dados" > "Tabelas" > "Criar"
+
+Autenticação 
+
+- No menu lateral esquerdo > "Segurança + Rede" > "Chaves de acesso"
+- Lá estarão as chaves, no campo "Cadeia de conexão"
+- Clicar em "mostrar" e copiar ela
+
+Esconder a senha de acesso
+
+- baixar a dependencia 
+    pip install python-dotenv
+- Criar o arquivo .env
+- Criar a variavel onde ficará a senha
+- importar os módulos para ver a senha no arquivo python
+    import os
+    from dotenv import load_dotenv
+- Carregar as variaveis do arquivo .env
+    load_dotenv()
+- depois é só usar o método e colocar o nome da variavel
+    os.getenv("nome da variavel")
+
+Criando o Projeto Flask
+
+- Criar o arquivo app.py
+- Pasta templates com os HTMLs
+- Estou usando ambiente virtual
+    python3 -m venv ambiente
+- Instalas as dependencias
+    pip install flask azure-data-tables
+- A lógica está nos arquivos
+
+Rodar Projeto
+
+python3 app.py
+
+Visualizar os dados na Azure
+
+- Entrando no recure do Azure Table Storage
+- No painel esquerdo > "Navegador de Armazenamento" > "Tabelas"
+- Ao clicar na tabela mostra os dados cadastrados
